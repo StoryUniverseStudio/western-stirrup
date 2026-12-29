@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "western-stirrup",
+  "title": "Western stirrup",
+  "description": "An adjustable western stirrup for Blender, wide and covered in sewn leather.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/western-stirrup",
+  "tags": [
+    "1990s",
+    "horse",
+    "leather",
+    "saddlery",
+    "stirrup",
+    "western"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
