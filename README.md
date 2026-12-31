@@ -13,11 +13,10 @@ An adjustable western stirrup for Blender, wide and covered in sewn leather.
 ## Quick start
 
 1. **For an adjustable one,** open `Western stirrup.blend`, or append the **Western stirrup** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the two placeholder materials. The pictures here show **Smooth tan leather** and **White thread** from [Tooled leather](https://github.com/StoryUniverseStudio/leather-tooled).
 
 **For a finished saddle,** use [Western riding saddle](https://github.com/StoryUniverseStudio/western-riding-saddle).
-
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -35,8 +34,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Leather, Thread | The materials |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "western-stirrup:Hero"
+```
 
 | Piece | Size | For |
 |---|---|---|
@@ -44,17 +48,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Narrow western stirrup | 5 cm tread | Lighter saddles |
 | Wide western stirrup | 12 cm tread | Long days of riding |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Western stirrup |
-|---|---|---|
-| Hero | `Western stirrup - Hero.blend` | 31,064 |
-| Standard | `Western stirrup - Standard.blend` | 2,532 |
-| Background | `Western stirrup - Background.blend` | 160 |
+| Level | Faces on Western stirrup |
+||---|---|
+| Hero | 31,064 |
+| Standard | 2,532 |
+| Background | 160 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -67,13 +71,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 It's modelled on a well-used western saddle from the 1990s. It isn't a copy of any maker's design, and the sizes are estimates.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -103,4 +103,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version

@@ -1,23 +1,106 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "western-stirrup",
   "title": "Western stirrup",
   "description": "An adjustable western stirrup for Blender, wide and covered in sewn leather.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/western-stirrup",
-  "tags": [
-    "1990s",
-    "horse",
-    "leather",
-    "saddlery",
-    "stirrup",
-    "western"
-  ],
+  "tags": ["1990s", "horse", "leather", "saddlery", "stirrup", "western"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "western-stirrup",
+      "name": "Western stirrup",
+      "offer": {"kind": "node_group", "name": "Western stirrup"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "wide-western-stirrup",
+      "name": "Wide western stirrup",
+      "offer": {"kind": "node_group", "name": "Western stirrup"},
+      "settings": {"Seed": 2, "Tread width": 0.12, "Width": 0.145}
+    },
+    {
+      "id": "narrow-western-stirrup",
+      "name": "Narrow western stirrup",
+      "offer": {"kind": "node_group", "name": "Western stirrup"},
+      "settings": {"Seed": 3, "Tread width": 0.05, "Top width": 0.046, "Width": 0.125, "Height": 0.15}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Western stirrup",
+        "kind": "node_group",
+        "file": "Western stirrup.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.14,
+            "min": 0.09,
+            "max": 0.22,
+            "description": "Across the widest part"
+          },
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.162, "min": 0.1, "max": 0.25},
+          {
+            "name": "Top width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.052,
+            "min": 0.02,
+            "max": 0.12,
+            "description": "Front to back, where the strap goes"
+          },
+          {
+            "name": "Tread width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.076,
+            "min": 0.03,
+            "max": 0.16,
+            "description": "Front to back, under the foot"
+          },
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.015, "min": 0.006, "max": 0.04},
+          {
+            "name": "Stitch",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0062,
+            "min": 0.003,
+            "max": 0.03,
+            "description": "From one stitch to the next"
+          },
+          {
+            "name": "Stitch inset",
+            "type": "number",
+            "unit": "m",
+            "default": 0.006,
+            "min": 0.002,
+            "max": 0.02,
+            "description": "From the edge"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different one for each number"},
+          {"name": "Creases", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.6, "min": 0.0, "max": 1.0},
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Leather", "Thread"],
+        "attributes": ["UVMap", "cavity", "edge", "grime", "tone", "wear"]
+      },
+      {"name": "Western stirrup", "kind": "object", "file": "Western stirrup.blend"}
+    ]
   }
 }
